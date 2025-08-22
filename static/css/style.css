@@ -1,0 +1,45 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pacifico', cursive !important;
+
+}
+
+body{
+     background-color: bisque !important;
+     
+    
+}
+
+
+h1{
+    background: rgb(238, 214, 183) !important;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 5px;
+    font-style: italic;
+}
+
+.main{
+    background-color: dark !important;
+}
+
+.books{
+    margin-right: 500px;
+}
+
+.section{
+    text-align: center;
+    padding: 30px;
+}
+
+.section button{
+    background-color: rgb(238, 214, 183);
+    padding: 10px 20px;
+    color: dark;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}

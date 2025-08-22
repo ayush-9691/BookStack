@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="carts p-3 text-center">
+      <h1 class="card-title">{{book.volumeInfo.title}}</h1>
+
+      <img src="{{ book.volumeInfo.imageLinks.smallThumbnail}}" 
+      class="card-img-top object-fit-cover m-5 img-fluid text-center justify-content-center" style="width: 25rem;" alt="...">
+
+      <p class="">{{ authors}}</p>
+      <h5>{{book.saleinfo.listPrice}}</h5>
+
+      <p>{{ book.volumeInfo.description | safe}}</p>
+      
+      <h5 class="fw-bolder">{{ book.volumeInfo.publisher }}</h5>
+
+              
+</section>
+
+{% endblock content %}

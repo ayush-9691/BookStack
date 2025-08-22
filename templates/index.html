@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+  <header class="text-center p-5">
+
+    <h1 class="m-2 fw-bolder">BOOK<span class="">-STACK</span></h1>
+
+    <div class="main p-5">
+      
+      <div class="section ">
+        <form class="w-80 p-5 " method="post">
+          {% csrf_token%}
+          <div class="my-4">
+            <input type="search" class="form-control" name="query" placeholder="Search any book here" id="">
+          </div>
+          <button type="submit" class="">Find Book</button>
+        </form>
+      </div>
+
+      <section class="books text-center">
+        <div class="row container text-center">
+          {% for book in books%}
+          <div class="col-md-4 m-5">
+            <div class="card " style="width: 18rem; background-color:rgb(238, 214, 183);">
+              <img src="{{ book.volumeInfo.imageLinks.smallThumbnail}}" class="card-img-top object-fit-cover img-fluid"
+                alt="...">
+              <div class="card-body">
+                <h5 class="card-title">{{book.volumeInfo.title}}</h5>
+                {% for author in book.volumeInfo.authors %}
+                <small>{{author}}</small>
+                {% endfor %}
+                <p class="card-text">{{ book.volumeInfo.description | truncatewords:10}}</p>
+                <a href="{% url 'carts' book.id %}" class="btn btn-light w-100">Read More</a>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>    
+    </div>
+
+  </header>
+
+  {% endblock content %}
+ 
